@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет посещаемости кружков</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4c51bf, #667eea);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        h1 i {
+            font-size: 2rem;
+        }
+        
+        .date-info {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .controls-panel {
+            padding: 25px;
+            background-color: #f7fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .club-selector, .group-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        select, input {
+            padding: 12px 20px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: white;
+            transition: all 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #4c51bf;
+            box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.1);
+        }
+        
+        .attendance-summary {
+            display: flex;
+            gap: 20px;
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4c51bf;
+        }
+        
+        .summary-label {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        
+        .content {
+            padding: 25px;
+            min-height: 500px;
+        }
+        
+        .attendance-table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .attendance-table thead {
+            background-color: #4c51bf;
+            color: white;
+        }
+        
+        .attendance-table th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .attendance-table tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.2s;
+        }
+        
+        .attendance-table tbody tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+        
+        .attendance-table tbody tr:hover {
+            background-color: #edf2f7;
+        }
+        
+        .attendance-table td {
+            padding: 18px 15px;
+            vertical-align: middle;
+        }
+        
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .student-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .student-group {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 3px;
+        }
+        
+        .attendance-options {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .attendance-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .attendance-option:hover {
+            background-color: #edf2f7;
+        }
+        
+        .checkbox-container {
+            position: relative;
+            width: 24px;
+            height: 24px;
+        }
+        
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .attendance-option input[type="radio"] {
+            display: none;
+        }
+        
+        .attendance-option input[type="radio"]:checked + .custom-checkbox {
+            background-color: #4c51bf;
+            border-color: #4c51bf;
+        }
+        
+        .attendance-option input[type="radio"]:checked + .custom-checkbox::after {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .attendance-option.present input[type="radio"]:checked + .custom-checkbox {
+            background-color: #48bb78;
+            border-color: #48bb78;
+        }
+        
+        .attendance-option.absent input[type="radio"]:checked + .custom-checkbox {
+            background-color: #f56565;
+            border-color: #f56565;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .present .status-label {
+            color: #48bb78;
+        }
+        
+        .absent .status-label {
+            color: #f56565;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px;
+            background-color: #f7fafc;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to right, #48bb78, #38a169);
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: linear-gradient(to right, #38a169, #2f855a);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(72, 187, 120, 0.3);
+        }
+        
+        .btn-reset {
+            background-color: #edf2f7;
+            color: #4a5568;
+        }
+        
+        .btn-reset:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        
+        .btn-export {
+            background: linear-gradient(to right, #4c51bf, #667eea);
+            color: white;
+        }
+        
+        .btn-export:hover {
+            background: linear-gradient(to right, #434190, #5a67d8);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(76, 81, 191, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        @media (max-width: 992px) {
+            .controls-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .club-selector, .group-selector {
+                justify-content: center;
+            }
+            
+            .attendance-summary {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .student-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #718096;
+            font-size: 1.2rem;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .present-legend {
+            background-color: #48bb78;
+        }
+        
+        .absent-legend {
+            background-color: #f56565;
+        }
+        
+        .not-set-legend {
+            background-color: #cbd5e0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clipboard-check"></i> Учет посещаемости кружков</h1>
+            <div class="date-info" id="currentDate"></div>
+        </header>
+        
+        <div class="controls-panel">
+            <div class="club-selector">
+                <label for="clubSelect"><strong>Кружок:</strong></label>
+                <select id="clubSelect">
+                    <option value="programming">Программирование</option>
+                    <option value="robotics">Робототехника</option>
+                    <option value="art">Рисование</option>
+                    <option value="music">Музыкальный</option>
+                    <option value="dance">Танцевальный</option>
+                    <option value="chess">Шахматный клуб</option>
+                </select>
+            </div>
+            
+            <div class="group-selector">
+                <label for="groupSelect"><strong>Группа:</strong></label>
+                <select id="groupSelect">
+                    <option value="group1">Группа 1 (начинающие)</option>
+                    <option value="group2">Группа 2 (продолжающие)</option>
+                    <option value="group3">Группа 3 (профи)</option>
+                </select>
+            </div>
+            
+            <div class="attendance-summary">
+                <div class="summary-item">
+                    <div class="summary-value" id="totalStudents">0</div>
+                    <div class="summary-label">Всего учеников</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value present-count">0</div>
+                    <div class="summary-label">Присутствуют</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value absent-count">0</div>
+                    <div class="summary-label">Отсутствуют</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="attendancePercent">0%</div>
+                    <div class="summary-label">Посещаемость</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="attendance-table-container">
+                <table class="attendance-table" id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th width="5%">№</th>
+                            <th width="35%">Ученик</th>
+                            <th width="30%">Присутствие на занятии</th>
+                            <th width="30%">Примечание</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- Список учеников будет загружен через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color present-legend"></div>
+                    <span>Присутствовал</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color absent-legend"></div>
+                    <span>Отсутствовал</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color not-set-legend"></div>
+                    <span>Статус не выбран</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-reset" id="resetBtn">
+                <i class="fas fa-redo"></i> Сбросить все
+            </button>
+            <button class="btn btn-save" id="saveBtn">
+                <i class="fas fa-save"></i> Сохранить посещаемость
+            </button>
+            <button class="btn btn-export" id="exportBtn">
+                <i class="fas fa-file-export"></i> Экспорт в Excel
+            </button>
+        </div>
+        
+        <footer>
+            <p>Система учета посещаемости кружков &copy; 2023 | Данные сохраняются в localStorage браузера</p>
+        </footer>
+    </div>
+
+    <script>
+        // Данные учеников по кружкам и группам
+        const studentsData = {
+            programming: {
+                group1: [
+                    { id: 1, name: "Иванов Александр", group: "5А", avatar: "ИА" },
+                    { id: 2, name: "Петрова Мария", group: "5Б", avatar: "ПМ" },
+                    { id: 3, name: "Сидоров Дмитрий", group: "5А", avatar: "СД" },
+                    { id: 4, name: "Козлова Анна", group: "5В", avatar: "КА" },
+                    { id: 5, name: "Николаев Иван", group: "5Б", avatar: "НИ" }
+                ],
+                group2: [
+                    { id: 6, name: "Федоров Петр", group: "6А", avatar: "ФП" },
+                    { id: 7, name: "Морозова Елена", group: "6Б", avatar: "МЕ" },
+                    { id: 8, name: "Волков Алексей", group: "6А", avatar: "ВА" },
+                    { id: 9, name: "Алексеева София", group: "6В", avatar: "АС" },
+                    { id: 10, name: "Григорьев Максим", group: "6Б", avatar: "ГМ" },
+                    { id: 11, name: "Дмитриева Виктория", group: "6А", avatar: "ДВ" }
+                ],
+                group3: [
+                    { id: 12, name: "Семенов Артем", group: "7А", avatar: "СА" },
+                    { id: 13, name: "Киселева Дарья", group: "7Б", avatar: "КД" },
+                    { id: 14, name: "Михайлов Кирилл", group: "7А", avatar: "МК" }
+                ]
+            },
+            robotics: {
+                group1: [
+                    { id: 15, name: "Тихонов Андрей", group: "5А", avatar: "ТА" },
+                    { id: 16, name: "Орлова Екатерина", group: "5Б", avatar: "ОЕ" },
+                    { id: 17, name: "Зайцев Никита", group: "5В", avatar: "ЗН" },
+                    { id: 18, name: "Васильева Алина", group: "5А", avatar: "ВА" }
+                ],
+                group2: [
+                    { id: 19, name: "Павлов Сергей", group: "6А", avatar: "ПС" },
+                    { id: 20, name: "Соколова Полина", group: "6Б", avatar: "СП" },
+                    { id: 21, name: "Белов Денис", group: "6В", avatar: "БД" },
+                    { id: 22, name: "Комарова Ульяна", group: "6А", avatar: "КУ" },
+                    { id: 23, name: "Кузнецов Роман", group: "6Б", avatar: "КР" }
+                ],
+                group3: [
+                    { id: 24, name: "Лебедев Арсений", group: "7А", avatar: "ЛА" },
+                    { id: 25, name: "Егорова Анастасия", group: "7Б", avatar: "ЕА" }
+                ]
+            },
+            art: {
+                group1: [
+                    { id: 26, name: "Степанова Варвара", group: "3А", avatar: "СВ" },
+                    { id: 27, name: "Макаров Илья", group: "3Б", avatar: "МИ" },
+                    { id: 28, name: "Захарова Алиса", group: "3А", avatar: "ЗА" },
+                    { id: 29, name: "Калинин Марк", group: "3В", avatar: "КМ" },
+                    { id: 30, name: "Филиппова Милана", group: "3Б", avatar: "ФМ" }
+                ],
+                group2: [
+                    { id: 31, name: "Данилова Ксения", group: "4А", avatar: "ДК" },
+                    { id: 32, name: "Жуков Владислав", group: "4Б", avatar: "ЖВ" },
+                    { id: 33, name: "Савельева Вероника", group: "4А", avatar: "СВ" },
+                    { id: 34, name: "Голубев Тимофей", group: "4В", avatar: "ГТ" }
+                ],
+                group3: [
+                    { id: 35, name: "Третьякова Кира", group: "5А", avatar: "ТК" },
+                    { id: 36, name: "Щербаков Артемий", group: "5Б", avatar: "ЩА" },
+                    { id: 37, name: "Быкова Елизавета", group: "5А", avatar: "БЕ" }
+                ]
+            }
+        };
+
+        // Текущее состояние
+        let currentState = {
+            club: 'programming',
+            group: 'group1',
+            attendance: {} // {studentId: {status: 'present'/'absent', note: ''}}
+        };
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Установка даты
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('ru-RU', options);
+            
+            // Загрузка сохраненных данных из localStorage
+            loadSavedData();
+            
+            // Загрузка списка учеников
+            loadStudents();
+            
+            // Назначение обработчиков событий
+            document.getElementById('clubSelect').addEventListener('change', handleClubChange);
+            document.getElementById('groupSelect').addEventListener('change', handleGroupChange);
+            document.getElementById('saveBtn').addEventListener('click', saveAttendance);
+            document.getElementById('resetBtn').addEventListener('click', resetAttendance);
+            document.getElementById('exportBtn').addEventListener('click', exportToExcel);
+            
+            // Обновляем статистику
+            updateSummary();
+        });
+
+        // Загрузка сохраненных данных из localStorage
+        function loadSavedData() {
+            const savedData = localStorage.getItem('attendanceData');
+            if (savedData) {
+                try {
+                    currentState.attendance = JSON.parse(savedData);
+                } catch (e) {
+                    console.error('Ошибка загрузки данных:', e);
+                    currentState.attendance = {};
+                }
+            }
+        }
+
+        // Обработка изменения кружка
+        function handleClubChange() {
+            currentState.club = document.getElementById('clubSelect').value;
+            loadStudents();
+        }
+
+        // Обработка изменения группы
+        function handleGroupChange() {
+            currentState.group = document.getElementById('groupSelect').value;
+            loadStudents();
+        }
+
+        // Загрузка списка учеников
+        function loadStudents() {
+            const tableBody = document.getElementById('studentsTableBody');
+            tableBody.innerHTML = '';
+            
+            const clubData = studentsData[currentState.club];
+            if (!clubData) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="no-data">Данные для этого кружка не найдены</td></tr>';
+                updateSummary();
+                return;
+            }
+            
+            const groupData = clubData[currentState.group];
+            if (!groupData || groupData.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="no-data">В этой группе нет учеников</td></tr>';
+                updateSummary();
+                return;
+            }
+            
+            // Обновляем общее количество учеников
+            document.getElementById('totalStudents').textContent = groupData.length;
+            
+            // Создаем строки таблицы для каждого ученика
+            groupData.forEach((student, index) => {
+                const studentKey = `${currentState.club}_${currentState.group}_${student.id}`;
+                const attendance = currentState.attendance[studentKey] || { status: '', note: '' };
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <div class="student-info">
+                            <div class="avatar">${student.avatar}</div>
+                            <div>
+                                <div class="student-name">${student.name}</div>
+                                <div class="student-group">${student.group} класс</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="attendance-options">
+                            <div class="attendance-option present" onclick="setAttendance(${student.id}, 'present')">
+                                <div class="checkbox-container">
+                                    <input type="radio" name="attendance_${student.id}" id="present_${student.id}" value="present" ${attendance.status === 'present' ? 'checked' : ''}>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                                <span class="status-label">Пришел</span>
+                            </div>
+                            <div class="attendance-option absent" onclick="setAttendance(${student.id}, 'absent')">
+                                <div class="checkbox-container">
+                                    <input type="radio" name="attendance_${student.id}" id="absent_${student.id}" value="absent" ${attendance.status === 'absent' ? 'checked' : ''}>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                                <span class="status-label">Не пришел</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <input type="text" class="note-input" placeholder="Причина отсутствия или примечание" 
+                               value="${attendance.note || ''}" 
+                               onchange="updateNote(${student.id}, this.value)">
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateSummary();
+        }
+
+        // Установка статуса посещения для ученика
+        function setAttendance(studentId, status) {
+            const studentKey = `${currentState.club}_${currentState.group}_${studentId}`;
+            
+            if (!currentState.attendance[studentKey]) {
+                currentState.attendance[studentKey] = { status: '', note: '' };
+            }
+            
+            currentState.attendance[studentKey].status = status;
+            
+            // Обновляем визуальное состояние радио-кнопок
+            const presentRadio = document.getElementById(`present_${studentId}`);
+            const absentRadio = document.getElementById(`absent_${studentId}`);
+            
+            if (presentRadio) presentRadio.checked = status === 'present';
+            if (absentRadio) absentRadio.checked = status === 'absent';
+            
+            updateSummary();
+        }
+
+        // Обновление примечания для ученика
+        function updateNote(studentId, note) {
+            const studentKey = `${currentState.club}_${currentState.group}_${studentId}`;
+            
+            if (!currentState.attendance[studentKey]) {
+                currentState.attendance[studentKey] = { status: '', note: '' };
+            }
+            
+            currentState.attendance[studentKey].note = note;
+        }
+
+        // Обновление статистики
+        function updateSummary() {
+            const clubData = studentsData[currentState.club];
+            if (!clubData) return;
+            
+            const groupData = clubData[currentState.group];
+            if (!groupData) return;
+            
+            let presentCount = 0;
+            let absentCount = 0;
+            
+            groupData.forEach(student => {
+                const studentKey = `${currentState.club}_${currentState.group}_${student.id}`;
+                const attendance = currentState.attendance[studentKey];
+                
+                if (attendance) {
+                    if (attendance.status === 'present') presentCount++;
+                    if (attendance.status === 'absent') absentCount++;
+                }
+            });
+            
+            document.querySelector('.present-count').textContent = presentCount;
+            document.querySelector('.absent-count').textContent = absentCount;
+            
+            const totalStudents = groupData.length;
+            const attendancePercent = totalStudents > 0 ? Math.round((presentCount / totalStudents) * 100) : 0;
+            document.getElementById('attendancePercent').textContent = `${attendancePercent}%`;
+        }
+
+        // Сохранение данных посещаемости
+        function saveAttendance() {
+            // Сохраняем в localStorage
+            localStorage.setItem('attendanceData', JSON.stringify(currentState.attendance));
+            
+            // Показываем уведомление
+            alert('Посещаемость успешно сохранена! Данные сохранены в вашем браузере.');
+            
+            console.log('Сохраненные данные:', currentState.attendance);
+        }
+
+        // Сброс данных посещаемости для текущей группы
+        function resetAttendance() {
+            if (confirm('Вы уверены, что хотите сбросить все данные о посещаемости для текущей группы?')) {
+                const clubData = studentsData[currentState.club];
+                if (!clubData) return;
+                
+                const groupData = clubData[currentState.group];
+                if (!groupData) return;
+                
+                // Удаляем данные для текущей группы
+                groupData.forEach(student => {
+                    const studentKey = `${currentState.club}_${currentState.group}_${student.id}`;
+                    delete currentState.attendance[studentKey];
+                });
+                
+                // Перезагружаем список учеников
+                loadStudents();
+                
+                alert('Данные о посещаемости сброшены для текущей группы.');
+            }
+        }
+
+        // Экспорт данных в Excel (CSV формат)
+        function exportToExcel() {
+            const clubData = studentsData[currentState.club];
+            if (!clubData) {
+                alert('Нет данных для экспорта');
+                return;
+            }
+            
+            const groupData = clubData[currentState.group];
+            if (!groupData || groupData.length === 0) {
+                alert('Нет учеников в текущей группе');
+                return;
+            }
+            
+            const clubName = document.getElementById('clubSelect').selectedOptions[0].text;
+            const groupName = document.getElementById('groupSelect').selectedOptions[0].text;
+            const date = new Date().toLocaleDateString('ru-RU');
+            
+            // Создаем заголовки CSV
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+            csvContent += `Посещаемость кружка: ${clubName}\n`;
+            csvContent += `Группа: ${groupName}\n`;
+            csvContent += `Дата: ${date}\n\n`;
+            csvContent += "№;Ученик;Класс;Статус;Примечание\n";
+            
+            // Добавляем данные учеников
+            groupData.forEach((student, index) => {
+                const studentKey = `${currentState.club}_${currentState.group}_${student.id}`;
+                const attendance = currentState.attendance[studentKey] || { status: 'не отмечен', note: '' };
+                
+                const statusText = attendance.status === 'present' ? 'Присутствовал' : 
+                                  attendance.status === 'absent' ? 'Отсутствовал' : 'Не отмечен';
+                
+                csvContent += `${index + 1};${student.name};${student.group};${statusText};${attendance.note || ''}\n`;
+            });
+            
+            // Добавляем статистику
+            const presentCount = parseInt(document.querySelector('.present-count').textContent);
+            const absentCount = parseInt(document.querySelector('.absent-count').textContent);
+            const totalStudents = groupData.length;
+            const attendancePercent = totalStudents > 0 ? Math.round((presentCount / totalStudents) * 100) : 0;
+            
+            csvContent += `\nИтого:;Всего учеников: ${totalStudents};Присутствовали: ${presentCount};Отсутствовали: ${absentCount};Посещаемость: ${attendancePercent}%`;
+            
+            // Создаем ссылку для скачивания
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Посещаемость_${clubName}_${groupName}_${date.replace(/\./g, '-')}.csv`);
+            document.body.appendChild(link);
+            
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT.Mockva - Цифровой портал колледжа</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Шапка сайта */
+        .header {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4299e1, #667eea);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.8;
+            color: #cbd5e0;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-item {
+            color: #cbd5e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            color: white;
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #4299e1;
+            border-radius: 2px;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #4a5568;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+        }
+        
+        /* Основной контент */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        /* Карточки с сервисами */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .schedule-icon {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+        }
+        
+        .attendance-icon {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+        
+        .news-icon {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 20px;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Контейнер расписания */
+        .schedule-container, .attendance-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .schedule-header, .attendance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .schedule-title, .attendance-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .select-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        select {
+            padding: 10px 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 15px;
+            color: #4a5568;
+            min-width: 200px;
+        }
+        
+        .day-selector {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .day-btn {
+            padding: 10px 20px;
+            border: 1px solid #e2e8f0;
+            background-color: #f7fafc;
+            border-radius: 8px;
+            color: #4a5568;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        
+        .day-btn:hover {
+            background-color: #edf2f7;
+        }
+        
+        .day-btn.active {
+            background-color: #4299e1;
+            color: white;
+            border-color: #4299e1;
+        }
+        
+        .current-week {
+            font-weight: 600;
+            color: #2d3748;
+            padding: 0 10px;
+        }
+        
+        /* Таблица расписания */
+        .schedule-table, .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .schedule-table th, .attendance-table th {
+            background-color: #f7fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .schedule-table td, .attendance-table td {
+            padding: 15px;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: middle;
+        }
+        
+        .schedule-table tr:hover, .attendance-table tr:hover {
+            background-color: #f7fafc;
+        }
+        
+        .lesson-time {
+            font-weight: 600;
+            color: #2d3748;
+            width: 120px;
+        }
+        
+        .lesson-subject {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .lesson-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .lesson-teacher, .lesson-room {
+            font-size: 14px;
+            color: #718096;
+        }
+        
+        .lesson-type {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .lecture {
+            background-color: #bee3f8;
+            color: #2c5282;
+        }
+        
+        .practice {
+            background-color: #c6f6d5;
+            color: #276749;
+        }
+        
+        .lab {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+        }
+        
+        /* Стили для посещаемости */
+        .attendance-summary {
+            display: flex;
+            gap: 20px;
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4c51bf;
+        }
+        
+        .summary-label {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .student-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .student-group {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 3px;
+        }
+        
+        .attendance-options {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .attendance-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .attendance-option:hover {
+            background-color: #edf2f7;
+        }
+        
+        .checkbox-container {
+            position: relative;
+            width: 24px;
+            height: 24px;
+        }
+        
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .attendance-option input[type="radio"] {
+            display: none;
+        }
+        
+        .attendance-option input[type="radio"]:checked + .custom-checkbox {
+            background-color: #4c51bf;
+            border-color: #4c51bf;
+        }
+        
+        .attendance-option input[type="radio"]:checked + .custom-checkbox::after {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .attendance-option.present input[type="radio"]:checked + .custom-checkbox {
+            background-color: #48bb78;
+            border-color: #48bb78;
+        }
+        
+        .attendance-option.absent input[type="radio"]:checked + .custom-checkbox {
+            background-color: #f56565;
+            border-color: #f56565;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .present .status-label {
+            color: #48bb78;
+        }
+        
+        .absent .status-label {
+            color: #f56565;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 0 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to right, #48bb78, #38a169);
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: linear-gradient(to right, #38a169, #2f855a);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(72, 187, 120, 0.3);
+        }
+        
+        .btn-reset {
+            background-color: #edf2f7;
+            color: #4a5568;
+        }
+        
+        .btn-reset:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        
+        .btn-export {
+            background: linear-gradient(to right, #4c51bf, #667eea);
+            color: white;
+        }
+        
+        .btn-export:hover {
+            background: linear-gradient(to right, #434190, #5a67d8);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(76, 81, 191, 0.3);
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .present-legend {
+            background-color: #48bb78;
+        }
+        
+        .absent-legend {
+            background-color: #f56565;
+        }
+        
+        .not-set-legend {
+            background-color: #cbd5e0;
+        }
+        
+        /* Новости на главной */
+        .news-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .news-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .news-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .news-text {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .news-date {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+        
+        /* Футер */
+        .footer {
+            background-color: #2d3748;
+            color: #cbd5e0;
+            padding: 40px 0 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .schedule-header, .attendance-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .schedule-table, .attendance-table {
+                font-size: 14px;
+            }
+            
+            .schedule-table th, 
+            .schedule-table td,
+            .attendance-table th,
+            .attendance-table td {
+                padding: 10px 8px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+            font-size: 16px;
+        }
+        
+        /* Скрытие/показ вкладок */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">IT</div>
+                <div class="logo-text">
+                    <h1>IT.Mockva</h1>
+                    <p>Цифровой портал колледжа</p>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <div class="nav-item active" data-tab="home">Главная</div>
+                <div class="nav-item" data-tab="schedule">Расписание</div>
+                <div class="nav-item" data-tab="attendance">Посещаемость</div>
+                <div class="nav-item" data-tab="services">Сервисы</div>
+            </nav>
+            
+            <div class="user-menu">
+                <div class="user-avatar">СИ</div>
+                <span>Студент Иванов</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-container">
+        <!-- Вкладка Главная -->
+        <div id="home" class="tab-content active">
+            <h1 class="page-title">Добро пожаловать в IT.Mockva</h1>
+            <p class="page-subtitle">Цифровой портал колледжа для студентов и преподавателей</p>
+            
+            <div class="services-grid">
+                <a href="javascript:void(0);" class="service-card" data-tab="schedule">
+                    <div class="service-icon schedule-icon">
+                        <i>📅</i>
+                    </div>
+                    <h3>Расписание занятий</h3>
+                    <p>Просмотр расписания занятий, экзаменов и заявок по группам и преподавателям.</p>
+                </a>
+                
+                <a href="javascript:void(0);" class="service-card" data-tab="attendance">
+                    <div class="service-icon attendance-icon">
+                        <i>✅</i>
+                    </div>
+                    <h3>Учёт посещаемости</h3>
+                    <p>Отметка посещений, статистика и контроль активности студентов на занятиях и кружках.</p>
+                </a>
+                
+                <a href="javascript:void(0);" class="service-card">
+                    <div class="service-icon news-icon">
+                        <i>📢</i>
+                    </div>
+                    <h3>Доска объявлений</h3>
+                    <p>Официальные объявления, новости колледжа и важные уведомления для студентов и преподавателей.</p>
+                </a>
+            </div>
+            
+            <div class="news-container">
+                <h2 class="schedule-title">Актуальные новости</h2>
+                
+                <div class="news-item">
+                    <div class="news-title">Изменения в расписании</div>
+                    <div class="news-text">Занятие по "Базам данных" 15 мая переносится с 10:40 на 12:20 (ауд. 210). Преподаватель - Кузнецов П.Р.</div>
+                    <div class="news-date">12 мая 2025, 14:30</div>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-title">Консультации перед экзаменами</div>
+                    <div class="news-text">Преподаватели проводят консультации по графику. Расписание консультаций размещено на доске объявлений в холле главного корпуса.</div>
+                    <div class="news-date">10 мая 2025, 09:15</div>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-title">Технические работы на портале</div>
+                    <div class="news-text">18 мая с 22:00 до 02:00 плановые технические работы на портале. В это время возможны перебои в работе сервисов.</div>
+                    <div class="news-date">8 мая 2025, 16:45</div>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-title">Набор в кружок робототехники</div>
+                    <div class="news-text">Открыт набор в кружок робототехники для начинающих. Первое занятие состоится 20 мая в 15:00 в аудитории 305.</div>
+                    <div class="news-date">5 мая 2025, 11:20</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Вкладка Расписание -->
+        <div id="schedule" class="tab-content">
+            <h1 class="page-title">Сервис расписаний</h1>
+            <p class="page-subtitle">Просмотр расписания занятий, экзаменов и заявок по группам и преподавателям</p>
+            
+            <div class="schedule-container">
+                <div class="schedule-header">
+                    <h2 class="schedule-title">Расписание занятий</h2>
+                    
+                    <div class="controls">
+                        <div class="select-group">
+                            <span>Группа:</span>
+                            <select id="groupSelect">
+                                <option value="group1">ИСП-21-1 (Информационные системы)</option>
+                                <option value="group2" selected>ПРОГ-21-2 (Программирование)</option>
+                                <option value="group3">ВЕБ-21-3 (Веб-разработка)</option>
+                                <option value="group4">КИБ-21-4 (Кибербезопасность)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="select-group">
+                            <span>Неделя:</span>
+                            <div>
+                                <button class="day-btn" id="prevWeek">◀</button>
+                                <span class="current-week" id="currentWeek">Неделя 1</span>
+                                <button class="day-btn" id="nextWeek">▶</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Выбор дня недели -->
+                <div class="day-selector" id="daySelector">
+                    <!-- Кнопки дней будут добавлены через JavaScript -->
+                </div>
+                
+                <!-- Таблица расписания -->
+                <div id="scheduleContent">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th width="15%">Время</th>
+                                <th width="45%">Дисциплина</th>
+                                <th width="20%">Преподаватель</th>
+                                <th width="20%">Аудитория</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody">
+                            <!-- Расписание будет загружено через JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Вкладка Посещаемость -->
+        <div id="attendance" class="tab-content">
+            <h1 class="page-title">Учёт посещаемости кружков</h1>
+            <p class="page-subtitle">Отметка посещений, статистика и контроль активности студентов</p>
+            
+            <div class="attendance-container">
+                <div class="attendance-header">
+                    <h2 class="attendance-title">Посещаемость кружков</h2>
+                    
+                    <div class="controls">
+                        <div class="select-group">
+                            <span>Кружок:</span>
+                            <select id="clubSelect">
+                                <option value="programming">Программирование</option>
+                                <option value="robotics">Робототехника</option>
+                                <option value="art">Рисование</option>
+                                <option value="music">Музыкальный</option>
+                                <option value="dance">Танцевальный</option>
+                                <option value="chess">Шахматный клуб</option>
+                            </select>
+                        </div>
+                        
+                        <div class="select-group">
+                            <span>Группа:</span>
+                            <select id="attendanceGroupSelect">
+                                <option value="group1">Группа 1 (начинающие)</option>
+                                <option value="group2">Группа 2 (продолжающие)</option>
+                                <option value="group3">Группа 3 (профи)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Статистика посещаемости -->
+                <div class="attendance-summary">
+                    <div class="summary-item">
+                        <div class="summary-value" id="totalStudents">0</div>
+                        <div class="summary-label">Всего учеников</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value present-count">0</div>
+                        <div class="summary-label">Присутствуют</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value absent-count">0</div>
+                        <div class="summary-label">Отсутствуют</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="attendancePercent">0%</div>
+                        <div class="summary-label">Посещаемость</div>
+                    </div>
+                </div>
+                
+                <!-- Таблица посещаемости -->
+                <div class="attendance-table-container">
+                    <table class="attendance-table" id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th width="5%">№</th>
+                                <th width="35%">Ученик</th>
+                                <th width="30%">Присутствие на занятии</th>
+                                <th width="30%">Примечание</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Список учеников будет загружен через JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Легенда -->
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color present-legend"></div>
+                        <span>Присутствовал</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color absent-legend"></div>
+                        <span>Отсутствовал</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color not-set-legend"></div>
+                        <span>Статус не выбран</span>
+                    </div>
+                </div>
+                
+                <!-- Кнопки действий -->
+                <div class="action-buttons">
+                    <button class="btn btn-reset" id="resetBtn">
+                        <i>🔄</i> Сбросить все
+                    </button>
+                    <button class="btn btn-save" id="saveBtn">
+                        <i>💾</i> Сохранить посещаемость
+                    </button>
+                    <button class="btn btn-export" id="exportBtn">
+                        <i>📊</i> Экспорт в Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Вкладка Сервисы -->
+        <div id="services" class="tab-content">
+            <h1 class="page-title">Сервисы портала</h1>
+            <p class="page-subtitle">Все цифровые сервисы IT.Mockva в одном месте</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #4299e1, #3182ce); color: white;">
+                        <i>📅</i>
+                    </div>
+                    <h3>Сервис расписаний</h3>
+                    <p>Просмотр расписания занятий, экзаменов и заявок по группам и преподавателям.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #48bb78, #38a169); color: white;">
+                        <i>📢</i>
+                    </div>
+                    <h3>Доска объявлений колледжа</h3>
+                    <p>Официальные объявления, новости колледжа и важные уведомления.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ed8936, #dd6b20); color: white;">
+                        <i>✅</i>
+                    </div>
+                    <h3>Учёт посещаемости кружков</h3>
+                    <p>Отметка посещений, статистика и контроль активности студентов.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #9f7aea, #805ad5); color: white;">
+                        <i>🗺️</i>
+                    </div>
+                    <h3>Навигация по корпусам</h3>
+                    <p>Интерактивная карта корпусов, кабинетов и аудиторий.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #f56565, #e53e3e); color: white;">
+                        <i>💬</i>
+                    </div>
+                    <h3>Платформа обратной связи</h3>
+                    <p>Обращения студентов, предложения и обратная связь с администрацией.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon" style="background: linear-gradient(135deg, #ed64a6, #d53f8c); color: white;">
+                        <i>📋</i>
+                    </div>
+                    <h3>Сервис заявок</h3>
+                    <p>Онлайн-заявки на справки, пропуска и другие документы.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IT.Mockva</h3>
+                    <p>Цифровой портал колледжа для студентов и преподавателей. Все сервисы в одном месте.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Сервисы</h3>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0);" data-tab="schedule">Расписание занятий</a></li>
+                        <li><a href="javascript:void(0);" data-tab="attendance">Учёт посещаемости</a></li>
+                        <li><a href="javascript:void(0);" data-tab="services">Все сервисы</a></li>
+                        <li><a href="javascript:void(0);">Платформа обратной связи</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Техническая поддержка</a></li>
+                        <li><a href="#">Администрация колледжа</a></li>
+                        <li><a href="#">Преподавательский состав</a></li>
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                © 2025 Колледж IT.Mockva — Цифровой портал колледжа. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============ ОБЩИЕ ФУНКЦИИ ДЛЯ ВСЕХ ВКЛАДОК ============
+        
+        // Функция переключения вкладок
+        function switchTab(tabId) {
+            // Скрываем все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Убираем активный класс у всех пунктов меню
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Показываем выбранную вкладку
+            document.getElementById(tabId).classList.add('active');
+            
+            // Активируем соответствующий пункт меню
+            document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Если переключаемся на вкладку расписания или посещаемости, обновляем данные
+            if (tabId === 'schedule') {
+                loadSchedule();
+            } else if (tabId === 'attendance') {
+                loadStudents();
+                updateSummary();
+            }
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Назначаем обработчики для переключения вкладок
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Назначаем обработчики для карточек сервисов
+            document.querySelectorAll('.service-card[data-tab]').forEach(card => {
+                card.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Назначаем обработчики для ссылок в футере
+            document.querySelectorAll('.footer-links a[data-tab]').forEach(link => {
+                link.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Инициализируем модуль расписания
+            initScheduleModule();
+            
+            // Инициализируем модуль посещаемости
+            initAttendanceModule();
+        });
+        
+        // ============ МОДУЛЬ РАСПИСАНИЯ ============
+        
+        // Данные расписания
+        const scheduleData = {
+            "group1": {
+                "week1": {
+                    "monday": [
+                        { time: "09:00 - 10:30", subject: "Математика", type: "lecture", teacher: "Иванова А.П.", room: "Ауд. 301" },
+                        { time: "10:40 - 12:10", subject: "Информатика", type: "practice", teacher: "Сидорова О.Л.", room: "Комп. класс 208" },
+                        { time: "12:20 - 13:50", subject: "Базы данных", type: "lab", teacher: "Кузнецов П.Р.", room: "Комп. класс 210" }
+                    ],
+                    "tuesday": [
+                        { time: "09:00 - 10:30", subject: "Программирование", type: "lab", teacher: "Смирнов А.А.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Веб-разработка", type: "practice", teacher: "Васильева Т.С.", room: "Комп. класс 208" },
+                        { time: "12:20 - 13:50", subject: "Физкультура", type: "practice", teacher: "Тихонов В.И.", room: "Спортзал" }
+                    ],
+                    "wednesday": [
+                        { time: "09:00 - 10:30", subject: "Сети и коммуникации", type: "lecture", teacher: "Петров С.И.", room: "Ауд. 305" },
+                        { time: "10:40 - 12:10", subject: "Кибербезопасность", type: "practice", teacher: "Федорова М.К.", room: "Ауд. 412" }
+                    ],
+                    "thursday": [
+                        { time: "09:00 - 10:30", subject: "Операционные системы", type: "lab", teacher: "Николаев Д.С.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Алгоритмы", type: "practice", teacher: "Смирнов А.А.", room: "Комп. класс 208" },
+                        { time: "12:20 - 13:50", subject: "Иностранный язык", type: "practice", teacher: "Козлова Е.В.", room: "Ауд. 415" }
+                    ],
+                    "friday": [
+                        { time: "09:00 - 10:30", subject: "Проектная работа", type: "lab", teacher: "Соколов Д.Е.", room: "Проектный зал" },
+                        { time: "10:40 - 12:10", subject: "Семинар", type: "lecture", teacher: "Зайцева Р.О.", room: "Конференц-зал" }
+                    ],
+                    "saturday": [],
+                    "sunday": []
+                },
+                "week2": {
+                    "monday": [
+                        { time: "09:00 - 10:30", subject: "Математика", type: "lecture", teacher: "Иванова А.П.", room: "Ауд. 301" },
+                        { time: "10:40 - 12:10", subject: "Базы данных", type: "lab", teacher: "Кузнецов П.Р.", room: "Комп. класс 210" }
+                    ],
+                    "tuesday": [
+                        { time: "09:00 - 10:30", subject: "Программирование", type: "lab", teacher: "Смирнов А.А.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Веб-разработка", type: "practice", teacher: "Васильева Т.С.", room: "Комп. класс 208" },
+                        { time: "12:20 - 13:50", subject: "Тестирование ПО", type: "practice", teacher: "Орлова С.М.", room: "Ауд. 320" }
+                    ],
+                    "wednesday": [
+                        { time: "09:00 - 10:30", subject: "Сети и коммуникации", type: "lecture", teacher: "Петров С.И.", room: "Ауд. 305" },
+                        { time: "10:40 - 12:10", subject: "Кибербезопасность", type: "practice", teacher: "Федорова М.К.", room: "Ауд. 412" },
+                        { time: "12:20 - 13:50", subject: "Физкультура", type: "practice", teacher: "Тихонов В.И.", room: "Спортзал" }
+                    ],
+                    "thursday": [
+                        { time: "09:00 - 10:30", subject: "Проектная работа", type: "lab", teacher: "Соколов Д.Е.", room: "Проектный зал" },
+                        { time: "10:40 - 12:10", subject: "Алгоритмы", type: "practice", teacher: "Смирнов А.А.", room: "Комп. класс 208" }
+                    ],
+                    "friday": [
+                        { time: "09:00 - 10:30", subject: "Консультации", type: "lecture", teacher: "По предметам", room: "Ауд. 310" },
+                        { time: "10:40 - 12:10", subject: "Самостоятельная работа", type: "lab", teacher: "", room: "Библиотека" }
+                    ],
+                    "saturday": [],
+                    "sunday": []
+                }
+            },
+            "group2": {
+                "week1": {
+                    "monday": [
+                        { time: "09:00 - 10:30", subject: "Программирование", type: "lab", teacher: "Смирнов А.А.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Математика", type: "lecture", teacher: "Иванова А.П.", room: "Ауд. 301" },
+                        { time: "12:20 - 13:50", subject: "Базы данных", type: "lab", teacher: "Кузнецов П.Р.", room: "Комп. класс 210" },
+                        { time: "14:30 - 16:00", subject: "Иностранный язык", type: "practice", teacher: "Козлова Е.В.", room: "Ауд. 412" }
+                    ],
+                    "tuesday": [
+                        { time: "09:00 - 10:30", subject: "Веб-разработка", type: "practice", teacher: "Васильева Т.С.", room: "Комп. класс 208" },
+                        { time: "10:40 - 12:10", subject: "Алгоритмы", type: "practice", teacher: "Смирнов А.А.", room: "Комп. класс 208" },
+                        { time: "12:20 - 13:50", subject: "Физкультура", type: "practice", teacher: "Тихонов В.И.", room: "Спортзал" }
+                    ],
+                    "wednesday": [
+                        { time: "09:00 - 10:30", subject: "Кибербезопасность", type: "lecture", teacher: "Федорова М.К.", room: "Ауд. 412" },
+                        { time: "10:40 - 12:10", subject: "Сети и коммуникации", type: "practice", teacher: "Петров С.И.", room: "Ауд. 305" }
+                    ],
+                    "thursday": [
+                        { time: "09:00 - 10:30", subject: "Операционные системы", type: "lab", teacher: "Николаев Д.С.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Проектная работа", type: "lab", teacher: "Соколов Д.Е.", room: "Проектный зал" }
+                    ],
+                    "friday": [
+                        { time: "09:00 - 10:30", subject: "Тестирование ПО", type: "practice", teacher: "Орлова С.М.", room: "Ауд. 320" },
+                        { time: "10:40 - 12:10", subject: "Семинар", type: "lecture", teacher: "Зайцева Р.О.", room: "Конференц-зал" }
+                    ],
+                    "saturday": [],
+                    "sunday": []
+                },
+                "week2": {
+                    "monday": [
+                        { time: "09:00 - 10:30", subject: "Программирование", type: "lab", teacher: "Смирнов А.А.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Математика", type: "lecture", teacher: "Иванова А.П.", room: "Ауд. 301" },
+                        { time: "12:20 - 13:50", subject: "Веб-разработка", type: "practice", teacher: "Васильева Т.С.", room: "Комп. класс 208" }
+                    ],
+                    "tuesday": [
+                        { time: "09:00 - 10:30", subject: "Базы данных", type: "lab", teacher: "Кузнецов П.Р.", room: "Комп. класс 210" },
+                        { time: "10:40 - 12:10", subject: "Алгоритмы", type: "practice", teacher: "Смирнов А.А.", room: "Комп. класс 208" },
+                        { time: "12:20 - 13:50", subject: "Физкультура", type: "practice", teacher: "Тихонов В.И.", room: "Спортзал" }
+                    ],
+                    "wednesday": [
+                        { time: "09:00 - 10:30", subject: "Кибербезопасность", type: "lecture", teacher: "Федорова М.К.", room: "Ауд. 412" },
+                        { time: "10:40 - 12:10", subject: "Сети и коммуникации", type: "practice", teacher: "Петров С.И.", room: "Ауд. 305" },
+                        { time: "12:20 - 13:50", subject: "Иностранный язык", type: "practice", teacher: "Козлова Е.В.", room: "Ауд. 415" }
+                    ],
+                    "thursday": [
+                        { time: "09:00 - 10:30", subject: "Проектная работа", type: "lab", teacher: "Соколов Д.Е.", room: "Проектный зал" },
+                        { time: "10:40 - 12:10", subject: "Операционные системы", type: "lab", teacher: "Николаев Д.С.", room: "Комп. класс 210" }
+                    ],
+                    "friday": [
+                        { time: "09:00 - 10:30", subject: "Консультации", type: "lecture", teacher: "По предметам", room: "Ауд. 310" },
+                        { time: "10:40 - 12:10", subject: "Самостоятельная работа", type: "lab", teacher: "", room: "Библиотека" }
+                    ],
+                    "saturday": [],
+                    "sunday": []
+                }
+            }
+        };
+
+        // Названия дней недели
+        const daysOfWeek = [
+            { id: 'monday', name: 'Понедельник', short: 'Пн' },
+            { id: 'tuesday', name: 'Вторник', short: 'Вт' },
+            { id: 'wednesday', name: 'Среда', short: 'Ср' },
+            { id: 'thursday', name: 'Четверг', short: 'Чт' },
+            { id: 'friday', name: 'Пятница', short: 'Пт' },
+            { id: 'saturday', name: 'Суббота', short: 'Сб' },
+            { id: 'sunday', name: 'Воскресенье', short: 'Вс' }
+        ];
+
+        // Текущее состояние расписания
+        let scheduleState = {
+            currentWeek: 'week1',
+            currentDay: 'monday',
+            currentGroup: 'group2'
+        };
+
+        // Инициализация модуля расписания
+        function initScheduleModule() {
+            // Создание кнопок дней недели
+            createDayButtons();
+            
+            // Назначение обработчиков событий
+            document.getElementById('prevWeek').addEventListener('click', () => changeWeek(-1));
+            document.getElementById('nextWeek').addEventListener('click', () => changeWeek(1));
+            document.getElementById('groupSelect').addEventListener('change', handleGroupChange);
+        }
+
+        // Создание кнопок для выбора дней недели
+        function createDayButtons() {
+            const daySelector = document.getElementById('daySelector');
+            daySelector.innerHTML = '';
+            
+            daysOfWeek.forEach(day => {
+                const button = document.createElement('button');
+                button.className = 'day-btn';
+                if (day.id === scheduleState.currentDay) {
+                    button.classList.add('active');
+                }
+                button.textContent = `${day.short} - ${day.name}`;
+                button.setAttribute('data-day', day.id);
+                
+                button.addEventListener('click', () => {
+                    // Удаляем класс active у всех кнопок
+                    document.querySelectorAll('.day-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Добавляем класс active нажатой кнопке
+                    button.classList.add('active');
+                    
+                    // Меняем день и загружаем расписание
+                    scheduleState.currentDay = day.id;
+                    loadSchedule();
+                });
+                
+                daySelector.appendChild(button);
+            });
+        }
+
+        // Обработка изменения группы
+        function handleGroupChange() {
+            scheduleState.currentGroup = document.getElementById('groupSelect').value;
+            loadSchedule();
+        }
+
+        // Загрузка расписания
+        function loadSchedule() {
+            const tableBody = document.getElementById('scheduleTableBody');
+            tableBody.innerHTML = '';
+            
+            const groupSchedule = scheduleData[scheduleState.currentGroup];
+            if (!groupSchedule) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="no-data">Расписание для выбранной группы не найдено</td></tr>';
+                return;
+            }
+            
+            const daySchedule = groupSchedule[scheduleState.currentWeek][scheduleState.currentDay];
+            
+            if (!daySchedule || daySchedule.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="no-data">На этот день занятий нет</td></tr>';
+                return;
+            }
+            
+            daySchedule.forEach(lesson => {
+                const typeClass = lesson.type === 'lecture' ? 'lecture' : 
+                                 lesson.type === 'practice' ? 'practice' : 'lab';
+                
+                const typeText = lesson.type === 'lecture' ? 'Лекция' : 
+                                lesson.type === 'practice' ? 'Практика' : 'Лаб. работа';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="lesson-time">${lesson.time}</td>
+                    <td>
+                        <div class="lesson-subject">${lesson.subject}</div>
+                        <div class="lesson-type ${typeClass}">${typeText}</div>
+                    </td>
+                    <td class="lesson-teacher">${lesson.teacher}</td>
+                    <td class="lesson-room">${lesson.room}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Смена недели
+        function changeWeek(direction) {
+            const weekNumber = parseInt(scheduleState.currentWeek.replace('week', ''));
+            let newWeekNumber = weekNumber + direction;
+            
+            // Ограничиваем номера недель
+            if (newWeekNumber < 1) newWeekNumber = 1;
+            if (newWeekNumber > 2) newWeekNumber = 2;
+            
+            scheduleState.currentWeek = `week${newWeekNumber}`;
+            document.getElementById('currentWeek').textContent = `Неделя ${newWeekNumber}`;
+            
+            // Перезагружаем расписание
+            loadSchedule();
+        }
+        
+        // ============ МОДУЛЬ ПОСЕЩАЕМОСТИ ============
+        
+        // Данные учеников по кружкам и группам
+        const studentsData = {
+            programming: {
+                group1: [
+                    { id: 1, name: "Иванов Александр", group: "5А", avatar: "ИА" },
+                    { id: 2, name: "Петрова Мария", group: "5Б", avatar: "ПМ" },
+                    { id: 3, name: "Сидоров Дмитрий", group: "5А", avatar: "СД" },
+                    { id: 4, name: "Козлова Анна", group: "5В", avatar: "КА" },
+                    { id: 5, name: "Николаев Иван", group: "5Б", avatar: "НИ" }
+                ],
+                group2: [
+                    { id: 6, name: "Федоров Петр", group: "6А", avatar: "ФП" },
+                    { id: 7, name: "Морозова Елена", group: "6Б", avatar: "МЕ" },
+                    { id: 8, name: "Волков Алексей", group: "6А", avatar: "ВА" },
+                    { id: 9, name: "Алексеева София", group: "6В", avatar: "АС" },
+                    { id: 10, name: "Григорьев Максим", group: "6Б", avatar: "ГМ" },
+                    { id: 11, name: "Дмитриева Виктория", group: "6А", avatar: "ДВ" }
+                ],
+                group3: [
+                    { id: 12, name: "Семенов Артем", group: "7А", avatar: "СА" },
+                    { id: 13, name: "Киселева Дарья", group: "7Б", avatar: "КД" },
+                    { id: 14, name: "Михайлов Кирилл", group: "7А", avatar: "МК" }
+                ]
+            },
+            robotics: {
+                group1: [
+                    { id: 15, name: "Тихонов Андрей", group: "5А", avatar: "ТА" },
+                    { id: 16, name: "Орлова Екатерина", group: "5Б", avatar: "ОЕ" },
+                    { id: 17, name: "Зайцев Никита", group: "5В", avatar: "ЗН" },
+                    { id: 18, name: "Васильева Алина", group: "5А", avatar: "ВА" }
+                ],
+                group2: [
+                    { id: 19, name: "Павлов Сергей", group: "6А", avatar: "ПС" },
+                    { id: 20, name: "Соколова Полина", group: "6Б", avatar: "СП" },
+                    { id: 21, name: "Белов Денис", group: "6В", avatar: "БД" },
+                    { id: 22, name: "Комарова Ульяна", group: "6А", avatar: "КУ" },
+                    { id: 23, name: "Кузнецов Роман", group: "6Б", avatar: "КР" }
+                ],
+                group3: [
+                    { id: 24, name: "Лебедев Арсений", group: "7А", avatar: "ЛА" },
+                    { id: 25, name: "Егорова Анастасия", group: "7Б", avatar: "ЕА" }
+                ]
+            },
+            art: {
+                group1: [
+                    { id: 26, name: "Степанова Варвара", group: "3А", avatar: "СВ" },
+                    { id: 27, name: "Макаров Илья", group: "3Б", avatar: "МИ" },
+                    { id: 28, name: "Захарова Алиса", group: "3А", avatar: "ЗА" },
+                    { id: 29, name: "Калинин Марк", group: "3В", avatar: "КМ" },
+                    { id: 30, name: "Филиппова Милана", group: "3Б", avatar: "ФМ" }
+                ],
+                group2: [
+                    { id: 31, name: "Данилова Ксения", group: "4А", avatar: "ДК" },
+                    { id: 32, name: "Жуков Владислав", group: "4Б", avatar: "ЖВ" },
+                    { id: 33, name: "Савельева Вероника", group: "4А", avatar: "СВ" },
+                    { id: 34, name: "Голубев Тимофей", group: "4В", avatar: "ГТ" }
+                ],
+                group3: [
+                    { id: 35, name: "Третьякова Кира", group: "5А", avatar: "ТК" },
+                    { id: 36, name: "Щербаков Артемий", group: "5Б", avatar: "ЩА" },
+                    { id: 37, name: "Быкова Елизавета", group: "5А", avatar: "БЕ" }
+                ]
+            }
+        };
+
+        // Текущее состояние посещаемости
+        let attendanceState = {
+            club: 'programming',
+            group: 'group1',
+            attendance: {} // {studentId: {status: 'present'/'absent', note: ''}}
+        };
+
+        // Инициализация модуля посещаемости
+        function initAttendanceModule() {
+            // Загрузка сохраненных данных из localStorage
+            loadSavedData();
+            
+            // Назначение обработчиков событий
+            document.getElementById('clubSelect').addEventListener('change', handleClubChangeAttendance);
+            document.getElementById('attendanceGroupSelect').addEventListener('change', handleGroupChangeAttendance);
+            document.getElementById('saveBtn').addEventListener('click', saveAttendance);
+            document.getElementById('resetBtn').addEventListener('click', resetAttendance);
+            document.getElementById('exportBtn').addEventListener('click', exportToExcel);
+        }
+
+        // Загрузка сохраненных данных из localStorage
+        function loadSavedData() {
+            const savedData = localStorage.getItem('attendanceData');
+            if (savedData) {
+                try {
+                    attendanceState.attendance = JSON.parse(savedData);
+                } catch (e) {
+                    console.error('Ошибка загрузки данных:', e);
+                    attendanceState.attendance = {};
+                }
+            }
+        }
+
+        // Обработка изменения кружка
+        function handleClubChangeAttendance() {
+            attendanceState.club = document.getElementById('clubSelect').value;
+            loadStudents();
+        }
+
+        // Обработка изменения группы
+        function handleGroupChangeAttendance() {
+            attendanceState.group = document.getElementById('attendanceGroupSelect').value;
+            loadStudents();
+        }
+
+        // Загрузка списка учеников
+        function loadStudents() {
+            const tableBody = document.getElementById('studentsTableBody');
+            tableBody.innerHTML = '';
+            
+            const clubData = studentsData[attendanceState.club];
+            if (!clubData) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="no-data">Данные для этого кружка не найдены</td></tr>';
+                updateSummary();
+                return;
+            }
+            
+            const groupData = clubData[attendanceState.group];
+            if (!groupData || groupData.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="no-data">В этой группе нет учеников</td></tr>';
+                updateSummary();
+                return;
+            }
+            
+            // Обновляем общее количество учеников
+            document.getElementById('totalStudents').textContent = groupData.length;
+            
+            // Создаем строки таблицы для каждого ученика
+            groupData.forEach((student, index) => {
+                const studentKey = `${attendanceState.club}_${attendanceState.group}_${student.id}`;
+                const attendance = attendanceState.attendance[studentKey] || { status: '', note: '' };
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <div class="student-info">
+                            <div class="avatar">${student.avatar}</div>
+                            <div>
+                                <div class="student-name">${student.name}</div>
+                                <div class="student-group">${student.group} класс</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="attendance-options">
+                            <div class="attendance-option present" onclick="setAttendance(${student.id}, 'present')">
+                                <div class="checkbox-container">
+                                    <input type="radio" name="attendance_${student.id}" id="present_${student.id}" value="present" ${attendance.status === 'present' ? 'checked' : ''}>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                                <span class="status-label">Пришел</span>
+                            </div>
+                            <div class="attendance-option absent" onclick="setAttendance(${student.id}, 'absent')">
+                                <div class="checkbox-container">
+                                    <input type="radio" name="attendance_${student.id}" id="absent_${student.id}" value="absent" ${attendance.status === 'absent' ? 'checked' : ''}>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                                <span class="status-label">Не пришел</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <input type="text" class="note-input" placeholder="Причина отсутствия или примечание" 
+                               value="${attendance.note || ''}" 
+                               onchange="updateNote(${student.id}, this.value)">
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateSummary();
+        }
+
+        // Установка статуса посещения для ученика
+        function setAttendance(studentId, status) {
+            const studentKey = `${attendanceState.club}_${attendanceState.group}_${studentId}`;
+            
+            if (!attendanceState.attendance[studentKey]) {
+                attendanceState.attendance[studentKey] = { status: '', note: '' };
+            }
+            
+            attendanceState.attendance[studentKey].status = status;
+            
+            // Обновляем визуальное состояние радио-кнопок
+            const presentRadio = document.getElementById(`present_${studentId}`);
+            const absentRadio = document.getElementById(`absent_${studentId}`);
+            
+            if (presentRadio) presentRadio.checked = status === 'present';
+            if (absentRadio) absentRadio.checked = status === 'absent';
+            
+            updateSummary();
+        }
+
+        // Обновление примечания для ученика
+        function updateNote(studentId, note) {
+            const studentKey = `${attendanceState.club}_${attendanceState.group}_${studentId}`;
+            
+            if (!attendanceState.attendance[studentKey]) {
+                attendanceState.attendance[studentKey] = { status: '', note: '' };
+            }
+            
+            attendanceState.attendance[studentKey].note = note;
+        }
+
+        // Обновление статистики
+        function updateSummary() {
+            const clubData = studentsData[attendanceState.club];
+            if (!clubData) return;
+            
+            const groupData = clubData[attendanceState.group];
+            if (!groupData) return;
+            
+            let presentCount = 0;
+            let absentCount = 0;
+            
+            groupData.forEach(student => {
+                const studentKey = `${attendanceState.club}_${attendanceState.group}_${student.id}`;
+                const attendance = attendanceState.attendance[studentKey];
+                
+                if (attendance) {
+                    if (attendance.status === 'present') presentCount++;
+                    if (attendance.status === 'absent') absentCount++;
+                }
+            });
+            
+            document.querySelector('.present-count').textContent = presentCount;
+            document.querySelector('.absent-count').textContent = absentCount;
+            
+            const totalStudents = groupData.length;
+            const attendancePercent = totalStudents > 0 ? Math.round((presentCount / totalStudents) * 100) : 0;
+            document.getElementById('attendancePercent').textContent = `${attendancePercent}%`;
+        }
+
+        // Сохранение данных посещаемости
+        function saveAttendance() {
+            // Сохраняем в localStorage
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceState.attendance));
+            
+            // Показываем уведомление
+            alert('Посещаемость успешно сохранена! Данные сохранены в вашем браузере.');
+            
+            console.log('Сохраненные данные:', attendanceState.attendance);
+        }
+
+        // Сброс данных посещаемости для текущей группы
+        function resetAttendance() {
+            if (confirm('Вы уверены, что хотите сбросить все данные о посещаемости для текущей группы?')) {
+                const clubData = studentsData[attendanceState.club];
+                if (!clubData) return;
+                
+                const groupData = clubData[attendanceState.group];
+                if (!groupData) return;
+                
+                // Удаляем данные для текущей группы
+                groupData.forEach(student => {
+                    const studentKey = `${attendanceState.club}_${attendanceState.group}_${student.id}`;
+                    delete attendanceState.attendance[studentKey];
+                });
+                
+                // Перезагружаем список учеников
+                loadStudents();
+                
+                alert('Данные о посещаемости сброшены для текущей группы.');
+            }
+        }
+
+        // Экспорт данных в Excel (CSV формат)
+        function exportToExcel() {
+            const clubData = studentsData[attendanceState.club];
+            if (!clubData) {
+                alert('Нет данных для экспорта');
+                return;
+            }
+            
+            const groupData = clubData[attendanceState.group];
+            if (!groupData || groupData.length === 0) {
+                alert('Нет учеников в текущей группе');
+                return;
+            }
+            
+            const clubName = document.getElementById('clubSelect').selectedOptions[0].text;
+            const groupName = document.getElementById('attendanceGroupSelect').selectedOptions[0].text;
+            const date = new Date().toLocaleDateString('ru-RU');
+            
+            // Создаем заголовки CSV
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+            csvContent += `Посещаемость кружка: ${clubName}\n`;
+            csvContent += `Группа: ${groupName}\n`;
+            csvContent += `Дата: ${date}\n\n`;
+            csvContent += "№;Ученик;Класс;Статус;Примечание\n";
+            
+            // Добавляем данные учеников
+            groupData.forEach((student, index) => {
+                const studentKey = `${attendanceState.club}_${attendanceState.group}_${student.id}`;
+                const attendance = attendanceState.attendance[studentKey] || { status: 'не отмечен', note: '' };
+                
+                const statusText = attendance.status === 'present' ? 'Присутствовал' : 
+                                  attendance.status === 'absent' ? 'Отсутствовал' : 'Не отмечен';
+                
+                csvContent += `${index + 1};${student.name};${student.group};${statusText};${attendance.note || ''}\n`;
+            });
+            
+            // Добавляем статистику
+            const presentCount = parseInt(document.querySelector('.present-count').textContent);
+            const absentCount = parseInt(document.querySelector('.absent-count').textContent);
+            const totalStudents = groupData.length;
+            const attendancePercent = totalStudents > 0 ? Math.round((presentCount / totalStudents) * 100) : 0;
+            
+            csvContent += `\nИтого:;Всего учеников: ${totalStudents};Присутствовали: ${presentCount};Отсутствовали: ${absentCount};Посещаемость: ${attendancePercent}%`;
+            
+            // Создаем ссылку для скачивания
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Посещаемость_${clubName}_${groupName}_${date.replace(/\./g, '-')}.csv`);
+            document.body.appendChild(link);
+            
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
